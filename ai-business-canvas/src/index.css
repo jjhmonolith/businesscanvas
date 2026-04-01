@@ -1,0 +1,444 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #f9fafb;
+}
+
+/* Layout Components */
+.app-layout {
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.app-header {
+  background: white;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 1rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 60px;
+  flex-shrink: 0;
+}
+
+.app-main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 400px 1fr 450px;
+  overflow: hidden;
+  height: calc(100vh - 60px);
+}
+
+.sidebar {
+  background: white;
+  border-right: 1px solid #e5e7eb;
+  overflow-y: auto;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.canvas-area {
+  background: #f9fafb;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  position: relative;
+  padding: 0;
+  margin: 0;
+}
+
+.chat-area {
+  background: white;
+  border-left: 1px solid #e5e7eb;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 1rem;
+}
+
+/* Business Canvas Grid - Standard Business Model Canvas Layout */
+.business-canvas {
+  width: calc(100% - 3rem);
+  height: calc(100% - 3rem);
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+  grid-template-rows: 1fr 1fr 0.8fr;
+  grid-template-areas: 
+    "partners activities value relationships segments"
+    "partners resources value channels segments"
+    "cost cost cost revenue revenue";
+  gap: 0.75rem;
+  background: white;
+  padding: 1rem;
+  margin: 1.5rem;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+}
+
+.canvas-section {
+  background: #fefefe;
+  border: 2px solid #e5e7eb;
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+  min-height: 100px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transform: scale(1);
+}
+
+.canvas-section:hover {
+  border-color: #3b82f6;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.15);
+  transform: scale(1.01);
+}
+
+.canvas-section.editing {
+  border-width: 3px;
+  transform: scale(1.02);
+  z-index: 10;
+  filter: saturate(1.3) brightness(1.1);
+}
+
+/* 각 섹션별 editing 상태 그림자 */
+.canvas-section.key-partnerships.editing {
+  box-shadow: 
+    0 0 0 4px rgba(168, 85, 247, 0.15),
+    0 8px 25px rgba(168, 85, 247, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.canvas-section.key-activities.editing {
+  box-shadow: 
+    0 0 0 4px rgba(234, 88, 12, 0.15),
+    0 8px 25px rgba(234, 88, 12, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.canvas-section.key-resources.editing {
+  box-shadow: 
+    0 0 0 4px rgba(202, 138, 4, 0.15),
+    0 8px 25px rgba(202, 138, 4, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.canvas-section.value-propositions.editing {
+  box-shadow: 
+    0 0 0 4px rgba(59, 130, 246, 0.15),
+    0 8px 25px rgba(59, 130, 246, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.canvas-section.customer-relationships.editing {
+  box-shadow: 
+    0 0 0 4px rgba(22, 163, 74, 0.15),
+    0 8px 25px rgba(22, 163, 74, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.canvas-section.channels.editing {
+  box-shadow: 
+    0 0 0 4px rgba(5, 150, 105, 0.15),
+    0 8px 25px rgba(5, 150, 105, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.canvas-section.customer-segments.editing {
+  box-shadow: 
+    0 0 0 4px rgba(2, 132, 199, 0.15),
+    0 8px 25px rgba(2, 132, 199, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.canvas-section.cost-structure.editing {
+  box-shadow: 
+    0 0 0 4px rgba(220, 38, 38, 0.15),
+    0 8px 25px rgba(220, 38, 38, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.canvas-section.revenue-streams.editing {
+  box-shadow: 
+    0 0 0 4px rgba(22, 163, 74, 0.15),
+    0 8px 25px rgba(22, 163, 74, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+
+
+/* 편집 중이 아닌 섹션들을 약간 흐리게 처리하되 내용은 읽을 수 있게 */
+.business-canvas:has(.canvas-section.editing) .canvas-section:not(.editing) {
+  opacity: 0.7;
+  filter: saturate(0.6) brightness(0.95);
+  transform: scale(0.98);
+}
+
+/* 모든 섹션 일관된 실선 테두리, 고유 색상 유지 */
+.canvas-section.empty {
+  opacity: 0.8;
+}
+
+.canvas-section.filled {
+  opacity: 1;
+}
+
+/* Standard Business Model Canvas Section Layout */
+.canvas-section.key-partnerships { 
+  grid-area: partners;
+  background: #fef7ff;
+  border-color: #a855f7;
+}
+.canvas-section.key-activities { 
+  grid-area: activities;
+  background: #fff7ed;
+  border-color: #ea580c;
+}
+.canvas-section.key-resources { 
+  grid-area: resources;
+  background: #fefce8;
+  border-color: #ca8a04;
+}
+.canvas-section.value-propositions { 
+  grid-area: value;
+  background: #eff6ff;
+  border-color: #3b82f6;
+  font-size: 1rem;
+  font-weight: 500;
+}
+.canvas-section.customer-relationships { 
+  grid-area: relationships;
+  background: #f0fdf4;
+  border-color: #16a34a;
+}
+.canvas-section.channels { 
+  grid-area: channels;
+  background: #ecfdf5;
+  border-color: #059669;
+}
+.canvas-section.customer-segments { 
+  grid-area: segments;
+  background: #f0f9ff;
+  border-color: #0284c7;
+}
+.canvas-section.cost-structure { 
+  grid-area: cost;
+  background: #fef2f2;
+  border-color: #dc2626;
+}
+.canvas-section.revenue-streams { 
+  grid-area: revenue;
+  background: #f0fdf4;
+  border-color: #16a34a;
+}
+
+.section-title {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.section-content {
+  flex: 1;
+  color: #6b7280;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.section-placeholder {
+  color: #9ca3af;
+  font-style: italic;
+}
+
+/* Sidebar Toggle Buttons */
+.sidebar-toggle {
+  transition: all 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.sidebar-toggle:hover {
+  transform: translateY(-50%) scale(1.12);
+}
+
+.sidebar-toggle:active {
+  transform: translateY(-50%) scale(0.95);
+  transition: all 0.1s ease;
+}
+
+.left-toggle:hover {
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  box-shadow: 2px 0 12px rgba(59, 130, 246, 0.35);
+}
+
+.right-toggle:hover {
+  background: linear-gradient(135deg, #059669, #047857);
+  box-shadow: -2px 0 12px rgba(16, 185, 129, 0.35);
+}
+
+/* Progress Bar */
+.progress-bar {
+  width: 200px;
+  height: 8px;
+  background: #e5e7eb;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #3b82f6, #10b981);
+  transition: width 0.3s ease;
+}
+
+/* Buttons */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.75rem 1.5rem;
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 0.375rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  font-size: 0.875rem;
+}
+
+.btn-primary:hover {
+  background-color: #1d4ed8;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  background-color: #f3f4f6;
+  color: #374151;
+  border: 1px solid #d1d5db;
+  border-radius: 0.375rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 0.875rem;
+}
+
+.btn-secondary:hover {
+  background-color: #e5e7eb;
+  border-color: #9ca3af;
+}
+
+/* Chat Interface */
+.chat-header {
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid #e5e7eb;
+  background: #f8fafc;
+}
+
+.chat-messages {
+  flex: 1;
+  padding: 1rem;
+  overflow-y: auto;
+}
+
+.chat-input {
+  padding: 1rem;
+  border-top: 1px solid #e5e7eb;
+}
+
+.chat-input-field {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+  resize: none;
+}
+
+/* Canvas List */
+.canvas-list-item {
+  padding: 0.75rem;
+  margin-bottom: 0.5rem;
+  background: #f8fafc;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.canvas-list-item:hover {
+  background: #f1f5f9;
+  border-color: #3b82f6;
+}
+
+.canvas-list-item.active {
+  background: #eff6ff;
+  border-color: #3b82f6;
+  color: #1d4ed8;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .app-main {
+    grid-template-columns: 320px 1fr 380px;
+  }
+  
+  .business-canvas {
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: auto auto auto auto;
+    grid-template-areas: 
+      "partners activities value"
+      "resources relationships segments"
+      "channels channels channels"
+      "cost cost revenue";
+  }
+}
+
+@media (max-width: 768px) {
+  .app-main {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr auto;
+  }
+  
+  .sidebar, .chat-area {
+    display: none;
+  }
+  
+  .business-canvas {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(9, auto);
+    grid-template-areas: 
+      "partners"
+      "activities"
+      "resources"
+      "value"
+      "relationships"
+      "channels"
+      "segments"
+      "cost"
+      "revenue";
+  }
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
